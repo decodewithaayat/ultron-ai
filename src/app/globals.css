@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(220, 38, 38, 0.45) rgba(12, 3, 5, 0.8);
+}
+
+body {
+  background-color: #050102;
+  color: #f4f4f5;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(circle at 22% 38%, rgba(185, 28, 28, 0.16), transparent 45%),
+    radial-gradient(circle at 80% 15%, rgba(127, 29, 29, 0.14), transparent 40%),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+.hud-panel {
+  background: linear-gradient(160deg, rgba(18, 5, 8, 0.92), rgba(7, 2, 3, 0.96));
+  border: 1px solid rgba(220, 38, 38, 0.28);
+  box-shadow:
+    0 0 28px rgba(220, 38, 38, 0.08),
+    inset 0 1px 0 rgba(248, 113, 113, 0.08);
+}
+
+.hud-glow-text {
+  text-shadow: 0 0 16px rgba(239, 68, 68, 0.65);
+}
+
+.scanlines::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 3px,
+    rgba(0, 0, 0, 0.16) 4px
+  );
+  z-index: 40;
+}
