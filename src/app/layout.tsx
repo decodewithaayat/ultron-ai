@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono, Orbitron } from 'next/font/google';
-// @ts-ignore CSS side-effect imports are handled by Next.js at build time.
 import './globals.css';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
@@ -30,7 +29,10 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${jetbrains.variable} ${orbitron.variable}`}
     >
-      <body suppressHydrationWarning className="font-sans antialiased scanlines min-h-screen selection:bg-red-600/40 selection:text-white">
+      <body
+        suppressHydrationWarning
+        className="font-sans antialiased scanlines min-h-screen selection:bg-red-600/40 selection:text-white"
+      >
         {children}
       </body>
     </html>
